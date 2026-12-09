@@ -1,47 +1,42 @@
-# ControlBreaker
+# 🧪 ControlBreaker
 
-**Can basic SQL controls catch every planted procurement exception?**
+### 🛡️ Can procurement controls catch every planted exception?
 
-ControlBreaker is a **MySQL 8 control-testing lab** for procure-to-pay data. It builds a clean sample dataset, plants known fraud and error scenarios, then compares what basic and advanced SQL rules detect.
+A hands-on **SQL control-testing lab** that puts procure-to-pay checks to the test using synthetic purchase orders, invoices, receipts, and payments.
 
-> All records are synthetic. The scenarios and results are for testing and learning; they do not measure real-world fraud detection performance.
+![SQL with MySQL 8](https://img.shields.io/badge/SQL-MySQL%208-4479A1?logo=mysql&logoColor=white)
+![Synthetic test data](https://img.shields.io/badge/Data-Synthetic%20Only-6C8E3D)
+![Procure-to-Pay](https://img.shields.io/badge/Focus-Procure--to--Pay-6750A4)
 
-## The test
+> The scenarios and results use synthetic data for learning and testing. They are not a measure of real-world fraud detection.
 
-- **9-table** data model
-- **200** baseline purchase orders
-- **10** planted fraud and error scenarios
-- **INR 2,77,925** in planted exposure
+## 📊 The test at a glance
 
-## Results
+| 🧩 Test setup | 📌 Result |
+|---|---:|
+| Baseline purchase orders | 200 |
+| Planted scenarios | 10 |
+| Total planted exposure | INR 2,77,925 |
+| Basic controls detected | 6 of 10 |
+| Basic + advanced rules detected | 10 of 10 |
 
-| Rules run | Scenarios detected | Planted value detected |
-|---|---:|---:|
-| Basic controls | 6 of 10 | 25.7% |
-| Basic + advanced pattern rules | 10 of 10 | 100% of planted scenarios |
+## 🔍 How the test works
 
-The advanced rules detected the four scenarios missed by the basic controls in this synthetic test.
+**Build clean data** → **Plant known scenarios** → **Run SQL controls** → **Compare detections**
 
-## How it works
+Basic controls detected **25.7% of the planted value**. Adding advanced pattern rules found all 10 planted scenarios in this test dataset.
 
-1. Create master data and a clean purchase-to-pay baseline.
-2. Build a separate test database with the planted scenarios and an answer key.
-3. Run basic detection rules and review the exception log.
-4. Run advanced pattern rules.
-5. Compare scenario coverage and value at risk.
-
-## Data model
+## 🗺️ Data model
 
 ![ControlBreaker entity relationship diagram](screenshort_controlbreaker_erd.png)
 
-## Technology stack
+## 🧰 Built with
 
-**Language:** SQL (MySQL 8)  
-**Database and tools:** MySQL 8, MySQL Workbench, Git/GitHub
+**SQL · MySQL 8 · MySQL Workbench · Git/GitHub**
 
-## Run the scripts
+## ▶️ Run the scripts
 
-Use MySQL 8 and run the scripts in MySQL Workbench in this order:
+Use **MySQL 8** and run the scripts in MySQL Workbench in this order:
 
 1. `01_create_tables_and_master_data.sql`
 2. `02_load_transactions.sql`
@@ -51,16 +46,4 @@ Use MySQL 8 and run the scripts in MySQL Workbench in this order:
 6. `05b_rule_tier.sql`
 7. `06_before_after_summary.sql..sql`
 
-**Caution:** The setup scripts drop and recreate the `controlbreaker` and `controlbreaker_test` databases. Run them only in a disposable test environment, never on a production database.
-
-## Repository contents
-
-- `01_create_tables_and_master_data.sql` — schema, master data, and rule parameters
-- `02_load_transactions.sql` — generates the 200-order clean baseline
-- `03_create_test_db_and_attacks.sql` — prepares the test database and planted scenarios
-- `04_basic_rules.sql` — runs the basic procurement controls
-- `05_advanced_rules.sql` — adds advanced pattern-based checks
-- `05b_rule_tier.sql` — labels rules as Basic or Advanced
-- `06_before_after_summary.sql..sql` — compares detection coverage before and after advanced rules
-- `ERdiagram.mwb` — MySQL Workbench model
-- `screenshort_controlbreaker_erd.png` — entity relationship diagram preview
+⚠️ The setup scripts drop and recreate the `controlbreaker` and `controlbreaker_test` databases. Run them only in a test environment, never on a production database.
