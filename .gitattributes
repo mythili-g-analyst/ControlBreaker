@@ -1,1 +1,7 @@
 *.sql linguist-detectable=true
+
+## Technology stack
+
+- **Language:** SQL (MySQL 8)
+- **Database:** MySQL 8
+- **Tools:** MySQL Workbench, Git/GitHub
